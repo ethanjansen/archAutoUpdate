@@ -1,0 +1,13 @@
+[Unit]
+  Description=Automatic Update
+  After=network-online.target
+
+[Service]
+  Type=simple
+  ExecStart=/opt/autoupdate.sh
+  TimeoutStopSec=7200
+  KillMode=process
+  KillSignal=SIGINT
+
+[Install]
+  WantedBy=multi-user.target

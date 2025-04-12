@@ -1,0 +1,9 @@
+[Unit]
+  Description=Automatic Update once a month at 6AM on the first Sunday
+
+[Timer]
+  OnCalendar=Sun *-*-1..7 6:00:00
+  Unit=autoupdate.service
+
+[Install]
+  WantedBy=timers.target
