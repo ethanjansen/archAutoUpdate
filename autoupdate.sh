@@ -13,7 +13,7 @@ pacman -Syuq --noconfirm
 runningKernel="$(uname -r)"
 installedKernel="$(find /lib/modules -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n1)"
 
-if [[ -z "$installed_kernel" ]]; then
+if [[ -z "$installedKernel" ]]; then
   echo "ERROR: could not determine running kernel"
 elif [[ "$runningKernel" != "$installedKernel" ]]; then
   echo "Kernel updated, rebooting..."
